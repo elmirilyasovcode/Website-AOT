@@ -1,0 +1,269 @@
+.register-main {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 520px;
+    background-color: rgba(16, 14, 12, 0.88);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-accent);
+    padding: 44px 48px 40px;
+    position: relative;
+    box-shadow:
+        0 0 0 1px rgba(200, 168, 75, 0.06),
+        0 8px 48px rgba(0, 0, 0, 0.7),
+        0 2px 0 var(--color-danger) inset;
+    animation: cardReveal 0.5s ease both;
+}
+
+@keyframes cardReveal {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-deco {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: var(--color-accent);
+}
+
+.deco-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+    opacity: 0.5;
+}
+
+.deco-emblem {
+    width: 40px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.card-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.75rem;
+    font-weight: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.card-subtitle {
+    font-family: 'Georgia', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-label {
+    font-family: 'Georgia', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transition: color 0.2s;
+}
+
+.form-group:focus-within .form-label {
+    color: var(--color-accent);
+}
+
+.form-input {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-family: 'Georgia', serif;
+    font-size: 0.9rem;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 0;
+    -webkit-text-fill-color: var(--color-text);
+}
+
+.form-input::placeholder {
+    color: rgba(122, 112, 96, 0.5);
+    font-style: italic;
+}
+
+.form-input:focus {
+    border-color: var(--color-accent);
+    background-color: rgba(200, 168, 75, 0.04);
+    box-shadow: 0 0 0 1px rgba(200, 168, 75, 0.2);
+}
+
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #111009 inset, 0 0 0 1px rgba(200, 168, 75, 0.2);
+    -webkit-text-fill-color: var(--color-text);
+    transition: background-color 9999s;
+}
+
+.form-check {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.check-input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    border: 1px solid var(--color-border);
+    background-color: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    margin-top: 2px;
+    position: relative;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.check-input:checked {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.check-input:checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 5px;
+    height: 9px;
+    border: 2px solid #0d0d0d;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+}
+
+.check-input:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.check-label {
+    font-family: 'Georgia', serif;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.form-link {
+    color: var(--color-accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.form-link:hover {
+    border-bottom-color: var(--color-accent);
+}
+
+.btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 24px;
+    margin-top: 8px;
+    background-color: var(--color-accent);
+    color: #0d0d0d;
+    border: none;
+    font-family: 'Georgia', serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background 0.25s;
+}
+
+.btn-submit:hover {
+    background-color: #d9b852;
+    box-shadow: 0 0 24px rgba(200, 168, 75, 0.35);
+}
+
+.btn-submit:hover::before {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.btn-submit:active {
+    transform: scale(0.99);
+}
+
+.btn-arrow {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.25s ease;
+}
+
+.btn-submit:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+.form-footer {
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    margin-top: 4px;
+}
+
+@media (max-width: 540px) {
+    .register-card {
+        padding: 32px 24px 28px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .card-title {
+        font-size: 1.4rem;
+    }
+}
